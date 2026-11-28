@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry, Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ocean background with falling sea creatures & subtle seabed -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div id="sea-creatures" class="sea-creatures"></div>
+    <div class="seabed-wave seabed-wave-back"></div>
+    <div class="seabed-wave seabed-wave-front"></div>
+  </div>
+
+  <!-- Optional soft music toggle -->
+  <button
+    id="music-toggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Toggle background music"
+    title="Toggle music"
+  >
+    <span class="music-icon" id="music-icon">♪</span>
+  </button>
+
+  <!-- Hidden YouTube Audio Player -->
+  <div id="yt-player-wrapper" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;">
+    <div id="yt-player"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Stage 1: Hello Kitty in Box -->
+    <section id="stage-1" class="stage active" aria-label="Welcome">
+      <div class="sticker-card">
+        <svg class="sticker-svg kitty-box" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- "Hello" text -->
+          <text x="26" y="46" class="hello-text" fill="#f39c12" font-family="'Dancing Script', cursive" font-size="26" font-weight="700" transform="rotate(-14 40 40)">Hello</text>
+
+          <!-- Kitty popping out -->
+          <g class="kitty-head">
+            <!-- Ears -->
+            <path d="M58 84 L52 54 Q52 48 59 51 L78 65 Z" fill="#9e9592" stroke="#4a3f3b" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M142 84 L148 54 Q148 48 141 51 L122 65 Z" fill="#9e9592" stroke="#4a3f3b" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M61 77 L58 58 L73 68 Z" fill="#f7b7c2" />
+            <path d="M139 77 L142 58 L127 68 Z" fill="#f7b7c2" />
+
+            <!-- Head -->
+            <ellipse cx="100" cy="96" rx="46" ry="37" fill="#9e9592" stroke="#4a3f3b" stroke-width="3.5" />
+
+            <!-- Cheeks -->
+            <ellipse cx="70" cy="103" rx="7" ry="4.5" fill="#f7a8b8" opacity="0.85" />
+            <ellipse cx="130" cy="103" rx="7" ry="4.5" fill="#f7a8b8" opacity="0.85" />
+
+            <!-- Eyes -->
+            <circle cx="80" cy="94" r="4.5" fill="#3a2f2c" />
+            <circle cx="78.5" cy="92.5" r="1.5" fill="#ffffff" />
+            <circle cx="120" cy="94" r="4.5" fill="#3a2f2c" />
+            <circle cx="118.5" cy="92.5" r="1.5" fill="#ffffff" />
+
+            <!-- Nose & Mouth -->
+            <path d="M97 98 Q100 101 103 98" fill="none" stroke="#4a3f3b" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M96 104 Q100 113 104 104 Z" fill="#e87a90" stroke="#4a3f3b" stroke-width="2.2" stroke-linejoin="round" />
+
+            <!-- Waving Paw -->
+            <g class="kitty-paw">
+              <ellipse cx="62" cy="122" rx="11" ry="13" transform="rotate(-22 62 122)" fill="#9e9592" stroke="#4a3f3b" stroke-width="3.2" />
+              <circle cx="62" cy="120" r="4" fill="#f7b7c2" />
+            </g>
+          </g>
+
+          <!-- Cardboard Box -->
+          <g class="cardboard-box">
+            <!-- Box inside flap -->
+            <path d="M36 124 L52 110 L148 110 L164 124 Z" fill="#d9a566" stroke="#4a3f3b" stroke-width="3.2" stroke-linejoin="round" />
+            <!-- Box front -->
+            <rect x="40" y="124" width="120" height="52" rx="4" fill="#f2c484" stroke="#4a3f3b" stroke-width="3.5" />
+            <!-- Box side flaps -->
+            <path d="M40 124 L28 138 L40 144 Z" fill="#e3b16d" stroke="#4a3f3b" stroke-width="3" stroke-linejoin="round" />
+            <path d="M160 124 L172 138 L160 144 Z" fill="#e3b16d" stroke="#4a3f3b" stroke-width="3" stroke-linejoin="round" />
+            <!-- Cute paw & fish doodle on box -->
+            <circle cx="72" cy="154" r="5" fill="none" stroke="#c98c44" stroke-width="2.2" />
+            <circle cx="66" cy="146" r="2" fill="#c98c44" />
+            <circle cx="72" cy="144" r="2" fill="#c98c44" />
+            <circle cx="78" cy="146" r="2" fill="#c98c44" />
+            <ellipse cx="128" cy="152" rx="11" ry="6" fill="none" stroke="#c98c44" stroke-width="2.2" />
+            <path d="M139 152 L147 146 L147 158 Z" fill="none" stroke="#c98c44" stroke-width="2.2" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+      <button id="btn-tap" class="btn-primary" type="button">tap &gt;</button>
+    </section>
+
+    <!-- Stage 2: I'm sorry, love (Yes / Dodging No) -->
+    <section id="stage-2" class="stage" aria-label="Apology question">
+      <div class="sticker-card">
+        <svg class="sticker-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <text x="100" y="44" text-anchor="middle" fill="#2c2c2c" font-family="'Quicksand', sans-serif" font-size="22" font-weight="700">Pliissss!!!</text>
+          <!-- Chibi character -->
+          <g class="plead-character">
+            <!-- Body -->
+            <path d="M68 170 Q68 128 100 128 Q132 128 132 170 Z" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.8" stroke-linejoin="round" />
+            <!-- Head -->
+            <circle cx="100" cy="96" r="38" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.8" />
+            <!-- Cute pleading eyes -->
+            <ellipse cx="85" cy="94" rx="5.5" ry="6.5" fill="#2c2c2c" />
+            <circle cx="83" cy="91.5" r="2" fill="#ffffff" />
+            <circle cx="86.5" cy="96" r="1" fill="#ffffff" />
+            <ellipse cx="115" cy="94" rx="5.5" ry="6.5" fill="#2c2c2c" />
+            <circle cx="113" cy="91.5" r="2" fill="#ffffff" />
+            <circle cx="116.5" cy="96" r="1" fill="#ffffff" />
+            <!-- Eyebrows -->
+            <path d="M77 82 Q84 78 90 82" fill="none" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M110 82 Q116 78 123 82" fill="none" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Blush -->
+            <ellipse cx="73" cy="104" rx="6" ry="3.5" fill="#ffb3c1" />
+            <ellipse cx="127" cy="104" rx="6" ry="3.5" fill="#ffb3c1" />
+            <!-- Tiny mouth -->
+            <path d="M96 105 Q100 109 104 105" fill="none" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Clasped hands -->
+            <g class="plead-hands">
+              <ellipse cx="94" cy="138" rx="9" ry="13" transform="rotate(-12 94 138)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.2" />
+              <ellipse cx="106" cy="138" rx="9" ry="13" transform="rotate(12 106 138)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.2" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="script-title">I'm sorry, love</h1>
+      <p class="subtitle">
+        Sometimes we hurt the people we love the most. This page is a small way to say, I'm sorry.
+      </p>
+
+      <div class="button-row" id="choice-row">
+        <button id="btn-yes" class="btn-primary" type="button">Yes</button>
+        <button id="btn-no" class="btn-primary btn-no" type="button">No</button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Forgive me!! -->
+    <section id="stage-3" class="stage" aria-label="Forgive me">
+      <div class="sticker-card">
+        <svg class="sticker-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <g class="cry-character">
+            <!-- Ears -->
+            <ellipse cx="64" cy="58" rx="14" ry="20" transform="rotate(-25 64 58)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.5" />
+            <ellipse cx="136" cy="58" rx="14" ry="20" transform="rotate(25 136 58)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.5" />
+            <ellipse cx="65" cy="59" rx="7" ry="11" transform="rotate(-25 65 59)" fill="#ffd1dc" />
+            <ellipse cx="135" cy="59" rx="7" ry="11" transform="rotate(25 135 59)" fill="#ffd1dc" />
+            <!-- Body -->
+            <path d="M54 174 Q54 128 100 128 Q146 128 146 174 Z" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.5" />
+            <!-- Head -->
+            <ellipse cx="100" cy="100" rx="52" ry="44" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.5" />
+            <!-- Tears streaming -->
+            <path class="tear tear-left" d="M76 96 Q64 114 52 126" fill="none" stroke="#6ec6ff" stroke-width="6" stroke-linecap="round" />
+            <path class="tear tear-right" d="M124 96 Q136 114 148 126" fill="none" stroke="#6ec6ff" stroke-width="6" stroke-linecap="round" />
+            <!-- Crying eyes -->
+            <path d="M70 92 Q78 86 86 92" fill="none" stroke="#2c2c2c" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M114 92 Q122 86 130 92" fill="none" stroke="#2c2c2c" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Wobbly mouth -->
+            <ellipse cx="100" cy="112" rx="8" ry="6" fill="#f794a4" stroke="#2c2c2c" stroke-width="2.5" />
+            <!-- Paws wiping eyes -->
+            <ellipse cx="68" cy="108" rx="13" ry="10" transform="rotate(-20 68 108)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.2" />
+            <ellipse cx="132" cy="108" rx="13" ry="10" transform="rotate(20 132 108)" fill="#ffffff" stroke="#2c2c2c" stroke-width="3.2" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="subtitle">
+        I know I made mistakes. I'm not perfect. But my feelings for you are real.
+      </p>
+
+      <button id="btn-forgive" class="btn-primary" type="button">forgive me!!</button>
+    </section>
+
+    <!-- Stage 4: Heartfelt Letter -->
+    <section id="stage-4" class="stage" aria-label="Apology letter">
+      <div class="glass-letter-card">
+        <div class="letter-body">
+          <p class="letter-greeting">I'm sorry for how I treated you earlier :(</p>
+          <p>
+            my intentions weren't like that, I swear, I just wanted you to not feel something like that again,
+            but instead it made your trauma appear again. I really meant it like that. I'm deeply sorry.
+            I can't do anything to apologize unless I make this website for you to forgive. If you feel good,
+            please come back to me. If you receive this message, please chat with me and you don't ask me to
+            answer immediately. I just want you to calm down and talk about all this.
+          </p>
+        </div>
+        <button id="btn-continue" class="btn-primary" type="button">Continue</button>
+      </div>
+    </section>
+
+    <!-- Stage 5: Thank you & Replay -->
+    <section id="stage-5" class="stage" aria-label="Thank you">
+      <div class="sticker-card">
+        <svg class="sticker-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating Hearts -->
+          <g class="floating-hearts">
+            <path class="heart h1" d="M46 66 C46 58 34 58 34 66 C34 74 46 82 46 82 C46 82 58 74 58 66 C58 58 46 58 46 66 Z" fill="#ff758f" />
+            <path class="heart h2" d="M154 60 C154 52 142 52 142 60 C142 68 154 76 154 76 C154 76 166 68 166 60 C166 52 154 52 154 60 Z" fill="#ff758f" />
+            <path class="heart h3" d="M156 116 C156 110 147 110 147 116 C147 122 156 128 156 128 C156 128 165 122 165 116 C165 110 156 110 156 116 Z" fill="#ff8fa3" />
+          </g>
+          <!-- Happy Bunny -->
+          <g class="happy-bunny">
+            <!-- Ears -->
+            <ellipse cx="82" cy="54" rx="11" ry="24" transform="rotate(-8 82 54)" fill="#ffffff" stroke="#5c3d38" stroke-width="3.5" />
+            <ellipse cx="118" cy="54" rx="11" ry="24" transform="rotate(8 118 54)" fill="#ffffff" stroke="#5c3d38" stroke-width="3.5" />
+            <ellipse cx="82" cy="55" rx="5.5" ry="14" transform="rotate(-8 82 55)" fill="#ffb3c1" />
+            <ellipse cx="118" cy="55" rx="5.5" ry="14" transform="rotate(8 118 55)" fill="#ffb3c1" />
+            <!-- Body -->
+            <path d="M62 174 Q62 128 100 128 Q138 128 138 174 Z" fill="#ffffff" stroke="#5c3d38" stroke-width="3.5" />
+            <!-- Head -->
+            <ellipse cx="100" cy="102" rx="44" ry="38" fill="#ffffff" stroke="#5c3d38" stroke-width="3.5" />
+            <!-- Happy eyes -->
+            <circle cx="82" cy="98" r="4.5" fill="#5c3d38" />
+            <circle cx="80.5" cy="96.5" r="1.5" fill="#ffffff" />
+            <circle cx="118" cy="98" r="4.5" fill="#5c3d38" />
+            <circle cx="116.5" cy="96.5" r="1.5" fill="#ffffff" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="70" cy="108" rx="8" ry="5" fill="#ff9ebb" opacity="0.85" />
+            <ellipse cx="130" cy="108" rx="8" ry="5" fill="#ff9ebb" opacity="0.85" />
+            <!-- Cute smile -->
+            <path d="M94 106 Q100 113 106 106" fill="none" stroke="#5c3d38" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Paws together -->
+            <ellipse cx="92" cy="138" rx="10" ry="8" transform="rotate(-15 92 138)" fill="#ffffff" stroke="#5c3d38" stroke-width="3.2" />
+            <ellipse cx="108" cy="138" rx="10" ry="8" transform="rotate(15 108 138)" fill="#ffffff" stroke="#5c3d38" stroke-width="3.2" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="subtitle">
+        Thank you for reading my apology. Thank you for every smile.
+      </p>
+
+      <button id="btn-replay" class="btn-primary" type="button">replay</button>
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
